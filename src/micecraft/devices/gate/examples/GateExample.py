@@ -12,7 +12,7 @@ if __name__ == '__main__':
     #logging.basicConfig(level=logging.INFO, filename="test.txt", format='%(asctime)s.%(msecs)03d: %(message)s', datefmt='%Y-%m-%d %H:%M:%S' )
     #logging.getLogger().addHandler(logging.StreamHandler(sys.stdout))
     
-    gate = Gate( COM_Servo="COM6", COM_Arduino="COM4", COM_RFID="COM3" )
+    gate = Gate( COM_Servo="COM5", COM_Arduino="COM6", COM_RFID="COM7", enableLIDAR=False )
     print( "test")
     #gate.setOrder( GateOrder.ONLY_ONE_ANIMAL_IN_B )
     gate.doorA.open()

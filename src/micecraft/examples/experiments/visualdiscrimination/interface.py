@@ -88,7 +88,7 @@ class VisualRoom:
         self,
         parent: QWidget | None,
         name: str,
-        gate_pos: tuple[int, int],
+        gate_pos: tuple[float, float],
         gate_touchscreen_direction: (
             str | Literal["top", "bottom", "left", "right"]
         ) = "right",
@@ -206,7 +206,7 @@ class VisualDiscriminationInterface(QWidget):
     def init_house(
         self,
         size: tuple[int, int] = (1, 1),
-        pos: tuple[int, int] = (0, 0),
+        pos: tuple[float, float] = (0, 0),
     ):
         """Create a block widget house at 'block_pos'= [0, 0].
 
@@ -230,8 +230,9 @@ class VisualDiscriminationInterface(QWidget):
     def create_animal(self):
         """Instanciate an animal into 'animal_list'"""
         number = len(self.animals) + 1
-        animal_x = 140
-        animal_y = 120 + ((number - 1) % 2 * 100)
+        # home position relative to the house (follows the house if it moves)
+        animal_x = int(self.house.x) + 40
+        animal_y = int(self.house.y) + 20 + ((number - 1) % 2 * 100)
 
         house_pos_available: tuple[int, int] = (
             int(self.house.w / 200),
@@ -340,7 +341,10 @@ class VisualDiscriminationInterface(QWidget):
 
         self.update_rfid()
 
-        y_text = 20
+        # one line per detected animal (RFID), in the free band above the
+        # house / rooms (see Y_OFFSET in main.py)
+        line_height = 20
+        y_text = 5
         for rfid, animal in self.experiment.animals.items():
 
             text = f"{rfid}   |   {animal.phase}   |   " + "   |   ".join(
@@ -348,11 +352,11 @@ class VisualDiscriminationInterface(QWidget):
             )
 
             painter.drawText(
-                QtCore.QRect(10, y_text - 20, 600, y_text + 20),
+                QtCore.QRect(10, y_text, 600, line_height),  # x, y, w, h
                 QtCore.Qt.AlignmentFlag.AlignCenter,
                 text,
             )
-            y_text += 15
+            y_text += line_height
 
         painter.drawText(
             QtCore.QRect(700, 0, 200, 40),
@@ -363,7 +367,7 @@ class VisualDiscriminationInterface(QWidget):
         if self.visualStorageAlarm is not None:
             self.visualStorageAlarm.draw(
                 painter,
-                textRect=QtCore.QRect(750, 320, 100, 50),
+                textRect=QtCore.QRect(750, int(self.house.y) + 220, 100, 50),
             )
 
         self.set_animal_target()

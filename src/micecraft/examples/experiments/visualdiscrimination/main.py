@@ -84,6 +84,9 @@ def define_experiment_parameters():
     return images_to_attribute, sensors, cam_recorder
 
 
+Y_OFFSET = 0.25  # downward shift of the whole box, in blocks (1 block = 200 px)
+
+
 def construct_app_visual(interface: VisualDiscriminationInterface):
     """Construct the visual representation of the experiment."""
 
@@ -93,15 +96,15 @@ def construct_app_visual(interface: VisualDiscriminationInterface):
     VisualRoom(
         parent=interface,
         name=str(room_names[0]),
-        gate_pos=(2, 0),
+        gate_pos=(2, 0 + Y_OFFSET),
         gate_touchscreen_direction="right",
         flip_gate_AB=False,
     )
 
-    interface.init_house(size=(2, 1))
+    interface.init_house(size=(2, 1), pos=(0, 0 + Y_OFFSET))
     interface.init_rooms()
 
-    interface.resize(1000, 400)
+    interface.resize(1000, 400 + int(Y_OFFSET * 200))
     interface.setWindowTitle("MiceCraft - Visual Discrimination Example")
 
 

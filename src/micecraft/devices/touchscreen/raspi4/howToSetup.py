@@ -1,7 +1,6 @@
 
 '''
 How to setup the raspberry:
-
 update raspberry pi
 if you can't update, an icon will appear on top right of the gui ( blue arrow pointing down in a circle )
 turn off bluetooth in the gui (left click -> turn off bluetooth)

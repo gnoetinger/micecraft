@@ -4,6 +4,54 @@ Created on 23 sept. 2021
 @author: Fab
 '''
 
+# =============================================================================
+# VUE D'ENSEMBLE DE Gate.py
+# =============================================================================
+#
+# Une "gate" est un sas entre deux zones, A et B, fermé à chaque bout par une porte :
+#
+#     zone A  ==[ porte A ]==  couloir (balance + antenne RFID)  ==[ porte B ]==  zone B
+#
+# Matériel piloté :
+#   - 2 portes (classe Door), chacune actionnée par un moteur Dynamixel AX-12 ;
+#   - une balance qui pèse le contenu du couloir, lue par un Arduino (ArduinoReader) ;
+#   - 4 capteurs LIDAR, 2 par porte, lus par le même Arduino ;
+#   - une antenne RFID qui lit la puce des animaux (AntennaRFID).
+#
+# PRINCIPE CENTRAL : un petit langage de scénarios.
+# Chaque scénario (GateOrder) est une liste d'instructions en texte, self.logicList,
+# construite par setOrder(). self.logicCursor désigne l'instruction courante, et
+# playLogic() l'exécute environ 10 fois par seconde.
+#
+# Instructions disponibles :
+#   OPEN DOOR_x / CLOSE DOOR_x    ordonne le mouvement de la porte A ou B
+#   WAIT DOOR_x                   attend que la porte ait fini son mouvement
+#   WAIT SINGLE_ANIMAL            attend un poids correspondant à un seul animal
+#   WAIT AT_LEAST_ONE_ANIMAL      attend un poids d'au moins un animal
+#   WAIT 5s                       attend une durée donnée
+#   CHECK_ONE_ANIMAL              confirme sur plusieurs mesures qu'il y a un seul animal
+#   CHECK_NO_ANIMAL               confirme que le couloir est vide
+#   CHECK_ANIMAL_ID_TOA / _TOB    lit le RFID et décide si l'animal peut aller vers A ou B
+#   TARE BALANCE                  remet la balance à zéro
+#   LOG texte                     écrit un log et émet un événement
+#   GOTO LABEL                    saute à la ligne qui porte ce label
+#   SETORDER NO_ORDER             arrête le scénario
+#
+# "LABEL: instruction" donne un nom à une ligne.
+# "ERRORGOTO LABEL", à la fin d'un CHECK_..., indique où sauter si la vérification échoue.
+#
+# THREADS :
+#   - monitor()   déroule le scénario (playLogic), un cycle toutes les 100 ms environ ;
+#   - monitor2()  lance la sécurité des portes (Door.performLogic), au plus toutes les 250 ms ;
+#   - le thread de lecture série de l'Arduino appelle balanceLIDARListener() ;
+#   - le thread de lecture série de l'antenne appelle rfidDetectionListener().
+#
+# ÉVÉNEMENTS :
+# La gate prévient l'extérieur avec des DeviceEvent (fireEvent). Une expérience s'y abonne
+# avec addDeviceListener() et réagit souvent au texte de event.description (par exemple
+# "WEIGHT OK" ou "allowed to cross"). Modifier un texte de log peut donc casser une expérience.
+# =============================================================================
+
 import time
 import threading
 
@@ -35,6 +83,7 @@ from micecraft.devices.gate.dxl_control.MotorManager import MotorManager
 from micecraft.devices.gate.dxl_control.Ax12Motor import Ax12Motor
 from micecraft.devices.gate.arduino_reader.ArduinoReader import ArduinoReader
 
+# Outil de debug : renvoie les noms de 3 fonctions appelantes. Il n'est appelé nulle part.
 def getCaller():
     
     all_stack_frames = inspect.stack()
@@ -48,11 +97,22 @@ def getCaller():
     
     return answer
 
+# Type d'animal. Change la course, la vitesse et le couple des portes (voir __init__).
 class GateMode(Enum):
     MOUSE = 1
     RAT = 2
     
             
+# Scénarios que la gate sait exécuter. On en lance un avec setOrder(), qui contient
+# le détail de chacun.
+#   NO_ORDER                       aucun scénario, la gate ne fait rien
+#   ALLOW_SINGLE_A_TO_B / B_TO_A   fait passer les animaux un par un, dans un seul sens
+#   ONLY_ONE_ANIMAL_IN_B / _IN_A   un seul animal à la fois dans la zone B (ou A) : la gate
+#                                  le laisse entrer et attend son retour avant le suivant
+#   ALLOW_MULTIPLE_A_TO_B / B_TO_A passage dans un sens, en groupe possible, sans RFID
+#   EMPTY_IN_A / _IN_B             vide le couloir vers A ou B, puis s'arrête
+#   OPEN_CLOSE_HABITUATION         ouvre et ferme les portes en boucle
+#   TEST_RFID_GATE_MODE            lit les RFID en boucle, sans bouger les portes
 class GateOrder(Enum):
     ALLOW_SINGLE_A_TO_B = 1
     ALLOW_SINGLE_B_TO_A = 2
@@ -66,6 +126,15 @@ class GateOrder(Enum):
     EMPTY_IN_B = 9
     TEST_RFID_GATE_MODE = 10
 
+# -----------------------------------------------------------------------------
+# LES CLASSES *Logic : tâches qui durent plusieurs cycles
+# -----------------------------------------------------------------------------
+# playLogic() crée l'objet, appelle process() à chaque cycle et regarde deux drapeaux :
+#   done = True    réussite, on passe à l'instruction suivante ;
+#   error = True   échec, on saute au label ERRORGOTO (sans ERRORGOTO, on rejoue la ligne).
+#
+# WaitForSecondLogic : instruction "WAIT 5s", attend simplement la durée demandée.
+# (Le commentaire sur la ligne "class" est un copier-coller, il ne s'applique pas ici.)
 class WaitForSecondLogic(): # check if only 1 animal is present
     
     def __init__(self, gate , seconds ):
@@ -87,6 +156,10 @@ class WaitForSecondLogic(): # check if only 1 animal is present
         if diff > self.seconds:
             self.done = True                
 
+# Instruction "CHECK_ONE_ANIMAL" : confirme qu'un seul animal est dans le couloir.
+# Stocke le poids à chaque cycle. Après NB_OBSERVATION_WEIGHT + 1 cycles (5, soit 0,5 s
+# environ), fait la moyenne des 4 dernières mesures. Si elle correspond à un animal, ce
+# poids est retenu dans gate.lastAnimalWeight.
 class CheckForOneAnimalLogic(): # check if only 1 animal is present
     
     def __init__(self, gate ):
@@ -118,6 +191,8 @@ class CheckForOneAnimalLogic(): # check if only 1 animal is present
                 self.error = True            
 
             
+# Instruction "CHECK_NO_ANIMAL" : même principe que ci-dessus, mais réussit si le poids
+# moyen est inférieur au quart du poids d'un animal (6,25 g pour un animal de 25 g).
 class CheckNoAnimalLogic():
     
     def __init__(self, gate ):
@@ -144,6 +219,11 @@ class CheckNoAnimalLogic():
                 #logging.info(f"CheckNoAnimalLogic: Mean weight : Animal is still present "  )
             
         
+# Instruction "CHECK_ANIMAL_ID_TOA" ou "_TOB" : lit la puce de l'animal et décide s'il passe.
+# sideText ("TO SIDE A" ou "TO SIDE B") donne la direction. Il est repris dans les messages,
+# et Gate.listener() comme les expériences s'en servent.
+# Durée maximale : NB_OBSERVATION_RFID + 1 cycles, soit environ 10 s.
+# (Le commentaire sur la ligne "class" est un copier-coller, il ne s'applique pas ici.)
 class CheckAnimalIdLogic(): # check if only 1 animal is present
     
     def __init__(self, gate, sideText ):
@@ -163,10 +243,13 @@ class CheckAnimalIdLogic(): # check if only 1 animal is present
         
         dt = datetime.now()
         #logging.info( f"start CheckAnimalIdLogic (last call) {lastCall} s" );
+        # Active l'antenne de la gate et demande à Live Mouse Tracker de suspendre ses propres
+        # lectures RFID (vraisemblablement pour éviter des interférences entre antennes).
         if self.gate.rfidControlEnabled:
             self.gate.antennaRFID.enableReading( True )
             self.gate.LMT_RFIDStop()
         
+        # Contrôle RFID désactivé : tout animal est accepté.
         if self.gate.rfidControlEnabled == False: # accept all
             print( f"RFIDCONTROL ENABLED: {self.gate.rfidControlEnabled}") 
             self.done = True
@@ -190,10 +273,16 @@ class CheckAnimalIdLogic(): # check if only 1 animal is present
         if nbRFIDreading > 0:
             logging.info( f"nb rfid read received: {nbRFIDreading}")
         '''
+        # Retire les doublons, puis vide la liste partagée. rfidDetectionListener() y ajoute sans
+        # verrou : une lecture arrivant entre ces deux lignes serait perdue, mais l'antenne continue
+        # de lire aux cycles suivants.
         rfidDetectedListUnSpammed = list(set( self.gate.RFIDDetectionList )) # remove all doublons
         
         self.gate.RFIDDetectionList.clear()
         
+        # ATTENTION : chaque cas se termine par un return, donc seul le premier RFID est traité.
+        # L'ordre d'un set étant arbitraire, si deux puces sont lues, on ne sait pas laquelle décide.
+        # C'est le contrôle du poids, fait avant, qui écarte normalement le cas de deux animaux.
         for rfid in rfidDetectedListUnSpammed:
             #self.gate.RFIDDetectionList.remove(rfid)
             logging.info("parsing rFIDs..")
@@ -216,6 +305,7 @@ class CheckAnimalIdLogic(): # check if only 1 animal is present
                     return
             '''
              
+            # Règle 1 : un animal de la liste interdite est refusé.
             if rfid in self.gate.forbiddenRFIDList:
                 info = f"[RFID CHECK][{self.gate.name}] Animal forbidden to cross: {rfid} {self.sideText}"
                 logging.info( info )
@@ -225,6 +315,7 @@ class CheckAnimalIdLogic(): # check if only 1 animal is present
                 return
             
             #[ "001043406172", "001043406139", "001043406183", "001043406146", "001043406158", "001043406195" ]
+            # Règle 2 : si la liste autorisée n'est pas vide, l'animal doit y figurer.
             if len ( self.gate.rfidAllowedList ) > 0:
                 if rfid not in self.gate.rfidAllowedList:
                     info = f"[RFID CHECK][{self.gate.name}] Animal not in allowed list: {rfid} {self.sideText}"
@@ -235,6 +326,7 @@ class CheckAnimalIdLogic(): # check if only 1 animal is present
                     return
             
             # the RFID was not in the forbidden list. Pass.
+            # Animal accepté : on coupe l'antenne, on annonce le passage et on enregistre son poids.
             info = f"[RFID CHECK][{self.gate.name}] Animal allowed to cross: {rfid} {self.sideText}"
             logging.info( info )
             self.gate.antennaRFID.enableReading(False)
@@ -249,6 +341,7 @@ class CheckAnimalIdLogic(): # check if only 1 animal is present
                                 
             return                
                
+        # Toutes les tentatives sont épuisées sans lecture exploitable : échec.
         if self.observationTime < 0:            
             self.error = True
             self.gate.antennaRFID.enableReading(False)
@@ -262,11 +355,26 @@ class CheckAnimalIdLogic(): # check if only 1 animal is present
 
 
     
+# -----------------------------------------------------------------------------
+# CLASSE PRINCIPALE : relie le matériel, exécute les scénarios, publie les événements.
+# Voir la vue d'ensemble en haut du fichier.
+# -----------------------------------------------------------------------------
 class Gate(object):
     '''
     A gate manage 2 doors
     '''
 
+    # Paramètres :
+    #   COM_Servo            port série des moteurs
+    #   COM_Arduino          port de l'Arduino balance + LIDAR (facultatif)
+    #   COM_RFID             port de l'antenne (facultatif ; sans lui, pas de contrôle d'identité)
+    #   name                 nom de la gate, repris dans les logs et les événements
+    #   weightFactor         facteur de correction propre à la balance de cette gate
+    #   mouseAverageWeight   poids de référence d'un animal en grammes (sert aussi en mode RAT)
+    #   enableLIDAR          active la sécurité LIDAR des portes
+    #   lidarPinOrder        ordre des 4 capteurs dans le message reçu (voir balanceLIDARListener)
+    #   gateMode             souris ou rat
+    #   invertScale          inverse le signe du poids lu
     def __init__(self, COM_Servo=None, COM_Arduino=None, COM_RFID=None, name="noName gate" , weightFactor = 1.0 , mouseAverageWeight = 25, enableLIDAR = True , lidarPinOrder = None , gateMode = GateMode.MOUSE, invertScale = False ):        
         
         print('Gate init..')
@@ -299,6 +407,8 @@ class Gate(object):
                
         self.rfidAllowedList = [] 
         
+        # État du scénario : logicList = instructions, logicCursor = instruction courante,
+        # logicProcess = tâche *Logic en cours (None s'il n'y en a pas).
         self.state = None
         self.logicList = []
         self.logicCursor = 0
@@ -320,6 +430,8 @@ class Gate(object):
 
         print('Gate init.. step 1')
 
+        # Connexion au matériel. Si un port ne répond pas, on libère ce qui est déjà ouvert
+        # et on quitte le programme.
         try:
             self.motorManager = MotorManager( COM_Servo )
         
@@ -330,6 +442,7 @@ class Gate(object):
          
         print('Gate init.. step 2')
         
+        # Une porte par moteur : moteur 1 pour A, moteur 2 pour B, sur le même MotorManager.
         self.doorA = Door( Ax12Motor(1, self.motorManager) , "A "+name , enableLIDAR )
         print("Door init A ended")
         self.doorB = Door( Ax12Motor(2, self.motorManager) , "B "+name , enableLIDAR )
@@ -345,17 +458,21 @@ class Gate(object):
                 print("Quit: Can't connect to arduino using port: " , COM_Arduino )
                 self.shutdown()
                 quit()
+            # L'Arduino transmettra désormais poids et LIDAR à balanceLIDARListener().
             self.arduino.addListener( self.balanceLIDARListener )
+        # Tolérance de +/- 30 % autour de mouseAverageWeight (voir isWeightOfOneMouse).
         self.weightWindowFactor = 0.3
                 
         self.gateMode = gateMode
         
+        # Le mode fixe les positions ouverte et fermée, la vitesse et le couple des portes.
         if self.gateMode == GateMode.MOUSE:
             self.doorA.setLimits( OPENED_DOOR_POSITION_MOUSE, CLOSED_DOOR_POSITION_MOUSE )
             self.doorB.setLimits( OPENED_DOOR_POSITION_MOUSE, CLOSED_DOOR_POSITION_MOUSE )
             self.setSpeedAndTorqueLimits(DEFAULT_TORQUE_AND_SPEED_LIMIT_MOUSE, DEFAULT_TORQUE_AND_SPEED_LIMIT_MOUSE)
         
         
+        # Un rat pourrait rouvrir une porte sans couple : on garde le moteur actif une fois fermée.
         if self.gateMode == GateMode.RAT:
             self.doorA.setLimits( OPENED_DOOR_POSITION_RAT, CLOSED_DOOR_POSITION_RAT )
             self.doorB.setLimits( OPENED_DOOR_POSITION_RAT, CLOSED_DOOR_POSITION_RAT )
@@ -369,6 +486,7 @@ class Gate(object):
         self.RFIDDetectionList = []        
         self.rfidControlEnabled = False
         
+        # L'antenne reste éteinte tant qu'un contrôle d'identité n'est pas en cours.
         if COM_RFID != None:
             try:
                 self.antennaRFID = AntennaRFID( COM_RFID )
@@ -389,9 +507,11 @@ class Gate(object):
         if lidarPinOrder !=None:
             self.setLidarPinOrder(lidarPinOrder)
         
+        # La gate s'écoute elle-même pour prévenir Live Mouse Tracker des passages (voir listener).
         self.addDeviceListener( self.listener )
         self.setSecurityLevel()
         
+        # Démarre les deux boucles de fond : le scénario et la sécurité des portes.
         self.thread = threading.Thread( target=self.monitor , name= f"Gate Thread - {self.name}" )
         self.thread.start()
         
@@ -401,6 +521,9 @@ class Gate(object):
         time.sleep(1)
         print('Gate started. name=' + name )
         
+    # Sensibilité de la sécurité LIDAR pendant la fermeture d'une porte :
+    #   niveau 2 (défaut)  la porte se rouvre si ses deux LIDAR voient un obstacle ;
+    #   niveau 3           un seul LIDAR suffit, conseillé quand il n'y a qu'un animal.
     def setSecurityLevel(self , securityLevel=2 ):
         
         '''        
@@ -419,11 +542,15 @@ class Gate(object):
         self.doorA.securityLevel = securityLevel
         self.doorB.securityLevel = securityLevel
         
+    # ATTENTION : sans effet actuellement. Cet attribut n'est lu nulle part, CheckAnimalIdLogic
+    # utilise directement la constante NB_OBSERVATION_RFID.
     def setNbObservationRFID(self, nbObservationRFID = NB_OBSERVATION_RFID ):
         self.nbObservationRFID = nbObservationRFID
         
         
         
+    # ATTENTION : sans effet actuellement. Le code qui appelle ce callback est en commentaire
+    # dans CheckAnimalIdLogic.process().
     def setGateRFIDCheckCallBack(self , gateRFIDCheckCallBack ):
         self.gateRFIDCheckCallBack = gateRFIDCheckCallBack
 
@@ -431,11 +558,14 @@ class Gate(object):
     def setLastAnimalWeight(self , weight ):
         self.lastAnimalWeight = weight
     
+    # Historique des pesées : pour chaque RFID, une liste de couples (date, poids).
     def addScaleMeasurement( self, rfid, weight ):
         if rfid not in self.scaleMeasurements:
             self.scaleMeasurements[rfid] = []
         self.scaleMeasurements[rfid].append( ( datetime.now() , weight ) )
 
+    # Décale les positions ouverte et fermée par rapport aux valeurs par défaut du mode.
+    # Les deux setLimits du début, en valeurs RAT, sont sans effet : ils sont écrasés à la fin.
     def setLimitsOffset(self , openOffset=None, closeOffset=None ):
         # to close less the gate, set the closeOffset to a negative value 
         
@@ -463,6 +593,8 @@ class Gate(object):
         self.doorB.setLimits( open, close )
 
 
+    # Quand un animal est accepté, prévient les Live Mouse Tracker de chaque côté : l'animal
+    # entre dans la zone d'arrivée et sort de l'autre. Sans setLMTSideA/B, ne fait rien.
     def listener(self , event ):
         
         '''
@@ -519,9 +651,13 @@ class Gate(object):
         
         logging.info( event )        
                     
+    # Si True, isWeightOfOneMouse() n'applique plus de limite haute de poids.
     def setAllowOverWeight(self , enableOverWeight ):
         self.allowOverWeight = enableOverWeight
 
+    # Demande à Live Mouse Tracker, sur cette machine (UDP, port 8552), de suspendre ses lectures
+    # RFID. L'arrêt ne dure qu'une seconde (voir ci-dessous) et cette fonction est rappelée à
+    # chaque cycle de CheckAnimalIdLogic.
     def LMT_RFIDStop( self ):
         # will stop RDID reading for 1 second
         
@@ -534,6 +670,8 @@ class Gate(object):
         sock.close()
 
 
+    # Prévient un Live Mouse Tracker (UDP, port 8553) qu'un animal entre ou sort de sa zone.
+    # Message envoyé : " gate name: <nom> : rfid in *<rfid>*" (ou "rfid out").
     def LMT_sendRFIDInfoForArea( self, ip, rfid , enable ):
         # will send an RFID to the arena to tell which RFID has been through
         # enable > will send that the animal is entering the arena
@@ -555,6 +693,8 @@ class Gate(object):
         sock.sendto(bytes( command  , "utf-8"), (UDP_IP, UDP_PORT))
         sock.close()
 
+    # Remet la balance à zéro et supprime le décalage manuel scaleShift.
+    # Suppose qu'un Arduino est connecté.
     def tare(self):
         logging.info( f"{self.name} taring... current weight:*{self.currentWeight}*list:*{self.weightList}*"   )
         if self.scaleShift != 0:
@@ -570,9 +710,12 @@ class Gate(object):
     def setLidarPinOrder(self, lidarPinOrder ):
         self.lidarPinOrder = lidarPinOrder
     
+    # Appelée par ArduinoReader à chaque message reçu, avec soit un poids, soit l'état des LIDAR.
     def balanceLIDARListener( self, weight=None , lidar=None ):
         #print( "Data received by balance listener: " , weight )
         
+        # Poids : applique le décalage, puis la valeur forcée s'il y en a une (tests), et conserve
+        # les MAX_GATE_WEIGHT_LIST_SIZE (10) dernières mesures.
         if weight!=None:            
             self.lock.acquire()
             weight += self.scaleShift
@@ -585,6 +728,9 @@ class Gate(object):
                 self.weightList.pop( 0 ) # remove first element (oldest)
             self.lock.release()
         
+        # LIDAR : chaîne de 4 caractères, par exemple "0100". "0" = rien, autre valeur = obstacle.
+        # lidarPinOrder donne la position dans cette chaîne, dans cet ordre :
+        # (porte A extérieur, porte A intérieur, porte B intérieur, porte B extérieur).
         if lidar != None:
             #print( "lidar data:" , lidar, self.lidarPinOrder )
             if lidar[self.lidarPinOrder[0]]=="0":
@@ -611,6 +757,7 @@ class Gate(object):
                 self.doorB.lidarExt=True
 
             
+    # Les quatre méthodes suivantes simulent un poids ou un RFID, pour tester sans animal.
     def forceWeightValue(self , value ):
         logging.info( f"{self.name} Force weight value to {value}")
         self.forcedWeightValue = value
@@ -633,6 +780,8 @@ class Gate(object):
         return self.currentWeight
         #self.lock.release()
         
+    # Listes de contrôle lues par CheckAnimalIdLogic : RFID interdits et RFID autorisés.
+    # Une liste autorisée vide signifie que tout animal non interdit peut passer.
     def setForbiddenRFIDList(self , rfidList ):    
         self.lock.acquire()            
         self.forbiddenRFIDList = rfidList
@@ -668,10 +817,12 @@ class Gate(object):
         self.lock.release()
 
     
+    # Mesure la butée de chaque porte et en déduit ses limites (voir Door.calibrate).
     def autoCalibrate(self):
         self.doorA.calibrate()
         self.doorB.calibrate()
         
+    # Appelée par l'antenne à chaque puce lue. CheckAnimalIdLogic dépouille ensuite cette liste.
     def rfidDetectionListener(self, rfid ):    
         #logging.info( "GATE receive RFID info" )
         #logging.log( "RFID found in gate: " , self.name , ":" , rfid )
@@ -684,6 +835,7 @@ class Gate(object):
         caller = getframeinfo(stack()[2][0]) # 2 function before in the stack.
         return caller.filename +":"+ str( caller.lineno)
     
+    # Avance d'une instruction. En fin de liste, repart au début.
     def passToNextLogic(self):
         self.logicCursor +=1
         if self.logicCursor>=len( self.logicList ):
@@ -706,6 +858,8 @@ class Gate(object):
         self.doorB.setTorqueEnabled( enabled )
     
         
+    # Renvoie l'indice de la ligne qui porte "label:". Un label inconnu appelle quit() : depuis le
+    # thread monitor, cela arrête ce seul thread, donc le scénario, mais pas le programme.
     def getGotoLabelIndex(self, label ):
         
         for s in self.logicList:
@@ -714,6 +868,7 @@ class Gate(object):
         print("Logic error: label not found : ", label )
         quit()
         
+    # Vérifie à la construction d'un scénario qu'aucun label n'est défini deux fois.
     def checkLogic(self):
         # check multiple labels
         dicLabel = {}
@@ -729,6 +884,8 @@ class Gate(object):
                     dicLabel[label]=True                    
         print( "Logic control check ok." ) 
 
+    # getErrorGoto et getGoto extraient la destination d'un ERRORGOTO ou d'un GOTO
+    # et renvoient l'indice de la ligne visée.
     def getErrorGoto(self,logic):
         # find the error goto parameter in a logic string order
         li = logic.split(" ")
@@ -745,6 +902,8 @@ class Gate(object):
             if "GOTO" in s:
                 return self.getGotoLabelIndex( li[i+1] )        
     
+    # Un seul animal si le poids est à +/- 30 % de mouseAverageWeight (17,5 à 32,5 g pour 25 g).
+    # Avec allowOverWeight, seule la limite basse s'applique.
     def isWeightOfOneMouse(self , weight ):
         
         if self.allowOverWeight:
@@ -755,6 +914,7 @@ class Gate(object):
             return True
         return False
     
+    # Au moins un animal : seule la limite basse compte. Sert aux passages en groupe.
     def isWeightAtLeastOneMouse(self , weight ):        
         if weight > self.mouseAverageWeight * (1-self.weightWindowFactor):
             return True
@@ -765,6 +925,9 @@ class Gate(object):
         self.logicProcess = value
         #self.lock.release()
         
+    # Coeur du scénario, appelée à chaque cycle par monitor(). Deux cas :
+    #   1. une tâche *Logic est en cours : on la fait avancer, et rien d'autre à ce cycle ;
+    #   2. sinon, on interprète l'instruction courante.
     def playLogic(self):
         
         # log logic 
@@ -782,6 +945,10 @@ class Gate(object):
          
         # execute special logic processing
         
+        # Cas 1 : une tâche *Logic est en cours.
+        # ATTENTION : process() s'exécute avec self.lock pris, et il émet des événements. Un Lock
+        # n'étant pas réentrant, un listener qui appellerait depuis ce thread une méthode prenant ce
+        # verrou (setOrder, addForbiddenRFID...) bloquerait définitivement la gate.
         try:
             self.lock.acquire() # to avoid problem with a change in the logicProcess while running this piece of code
             if self.logicProcess !=None:
@@ -798,6 +965,7 @@ class Gate(object):
                     #print( "LOGIC PROCESS: ERROR")     
                     self.logicProcess = None
                     logic = self.getLogic()
+                    # Sans ERRORGOTO, le curseur ne bouge pas : l'instruction sera rejouée au prochain cycle.
                     if "ERRORGOTO" in logic:
                         value = self.getErrorGoto(logic)                              
                         self.logicCursor = value
@@ -815,6 +983,11 @@ class Gate(object):
         
         # run logic list
         
+        # Cas 2 : on interprète l'instruction courante.
+        # ATTENTION : l'instruction est reconnue en cherchant des mots dans le texte, et les "if" ne
+        # s'excluent pas. Un message "LOG OPEN DOOR_A" écrirait le log ET ouvrirait la porte : éviter
+        # ces mots-clés dans les textes de LOG. Un label comme REOPEN_A contient OPEN, mais il est
+        # inoffensif seul, car l'ouverture exige aussi DOOR_A ou DOOR_B dans le texte.
         logic = self.getLogic()
         
         #print( "Current cursor / logic: " , self.logicCursor, " : " , logic )
@@ -826,11 +999,15 @@ class Gate(object):
             self.setOrder( GateOrder.NO_ORDER )            
             return
         
+        # logic[3:] retire "LOG" en début de ligne. Sur une ligne avec label ("START: LOG ..."), la
+        # coupure tombe au mauvais endroit, mais seul le texte du message est affecté.
         if "LOG" in logic:
             logging.info( "[Logic] " + self.name + " " + logic[3:] )            
             self.fireEvent( DeviceEvent( "gate", self, logic[3:] ) ) # todo: ajouter RFID et poids ?                        
             self.passToNextLogic()
             
+        # CLOSE et OPEN donnent l'ordre au moteur et passent aussitôt à la suite.
+        # C'est le "WAIT DOOR_x" suivant qui attend la fin du mouvement.
         if "CLOSE" in logic:
             if "DOOR_A" in logic:                
                 self.doorA.close()
@@ -851,6 +1028,7 @@ class Gate(object):
             self.tare()            
             self.passToNextLogic()
                 
+        # Un WAIT n'avance que si sa condition est remplie. Sinon, il est rejoué au cycle suivant.
         if "WAIT" in logic:
             if "DOOR_A" in logic:
                 if self.doorA.isOrderDone():
@@ -866,11 +1044,13 @@ class Gate(object):
                 if len( self.weightList ) > 0:
                     if self.isWeightAtLeastOneMouse( np.mean( self.weightList ) ): # use the last 10 measurement to pass
                         self.passToNextLogic()
+            # Pour "WAIT 5s", l'argument finit par "s" : on lance une tâche d'attente.
             argument = logic.split()[1]
             if argument[-1]=="s":
                 print("wait for logic started")
                 self.setLogicProcess( WaitForSecondLogic( self, argument[:-1] ) ) #self.logicProcess = WaitForSecondLogic( self, argument[:-1] )
                 
+        # Ces instructions lancent une tâche *Logic, qui fera avancer le curseur (voir cas 1).
         if "CHECK_ONE_ANIMAL" in logic:
             self.setLogicProcess( CheckForOneAnimalLogic( self ) ) #self.logicProcess = CheckForOneAnimalLogic( self )
         
@@ -883,67 +1063,81 @@ class Gate(object):
         if "CHECK_ANIMAL_ID_TOB" in logic:
             self.setLogicProcess( CheckAnimalIdLogic( self , "TO SIDE B") ) #self.logicProcess = CheckAnimalIdLogic( self , "TO SIDE B")
                     
+        # "ERRORGOTO" contient "GOTO", d'où le second test : un ERRORGOTO ne saute qu'en cas d'échec.
         if "GOTO" in logic and not "ERRORGOTO" in logic:
             value = self.getGoto(logic)                              
             self.logicCursor = value
         
+    # Boucle du scénario : un cycle toutes les 100 ms environ, jusqu'à shutdown().
     def monitor(self):
-        
-        while( self.stopped == False ):            
-            time.sleep( 0.1 )
-            #time.sleep( 0.1 )            
+        lastBeat = 0
+        try:
+            while( self.stopped == False ):            
+                # Battement de coeur : une ligne dans le log toutes les 5 min. Si elles s'arrêtent
+                # sans message [gate_thread], ce thread est figé (bloqué), pas mort.
+                if time.time() - lastBeat > 300:
+                    logging.info(f"[gate_beat] {self.name} monitor vivant, logique: {self.previousLogic}")
+                    lastBeat = time.time()
+                time.sleep( 0.1 )       
                 
-            # gate logic            
-            #self.lock.acquire()
-            
-            
-            self.playLogic()
-            
-            #self.RFIDDetectionList.clear()
-            
-            if self.forcedRFIDDetection != None:
-                if self.forcedRFIDDetection not in self.RFIDDetectionList: 
-                    self.RFIDDetectionList.append( self.forcedRFIDDetection )
-                
-            '''
-            #self.lock.release()
-            # security logic for doors                        
-            ms = time.time()*1000.0
-            if ms-self.previousTime > 250: #1000
-                chronoDoorLogic = datetime.now()
-                #logging.info("monitor : Trying to acquire")
+                # gate logic            
                 #self.lock.acquire()
-                self.doorA.performLogic() 
-                self.doorB.performLogic()
-                #self.lock.release()
-                self.previousTime = ms
-                timeInDoorLogic = ( datetime.now() - chronoDoorLogic ).total_seconds()
-                #logging.info(f"time in door logic: {timeInDoorLogic} s" )
-            '''
+                self.playLogic()
+            
+                #self.RFIDDetectionList.clear()
+            
+                # Mode test : simule la lecture d'un RFID.
+                if self.forcedRFIDDetection != None:
+                    if self.forcedRFIDDetection not in self.RFIDDetectionList: 
+                        self.RFIDDetectionList.append( self.forcedRFIDDetection )
+
+        except BaseException:
+            # BaseException attrape aussi SystemExit (quit() dans MotorManager), sinon silencieux.
+            logging.critical(f"[gate_thread] {self.name} : monitor() arrêté par une exception\n{traceback.format_exc()}")
+            raise
+        finally:
+            if not self.stopped:
+                logging.critical(f"[gate_thread] {self.name} : monitor() s'est arrêté alors que la gate tourne")
     
+    # Boucle de sécurité des portes (blocage, LIDAR, re-fermeture), au plus toutes les 250 ms.
+    # Elle tourne à part, si bien qu'un accès lent aux moteurs ne retarde pas le scénario.
     def monitor2(self):
-        while( self.stopped == False ):            
-            time.sleep( 0.1 )
+        lastBeat = 0
+        try:
+            while( self.stopped == False ):            
+                # Battement de coeur : une ligne dans le log toutes les 5 min. Si elles s'arrêtent
+                # sans message [gate_thread], ce thread est figé (bloqué), pas mort.
+                if time.time() - lastBeat > 300:
+                    logging.info(f"[gate_beat] {self.name} monitor2 vivant, logique: {self.previousLogic}")
+                    lastBeat = time.time()
+                time.sleep( 0.1 )
             
-            #self.lock.release()
-            # security logic for doors                        
-            ms = time.time()*1000.0
-            if ms-self.previousTime > 250: #1000
-                chronoDoorLogic = datetime.now()
-                #logging.info("monitor : Trying to acquire")
-                #self.lock.acquire()
-                self.doorA.performLogic() 
-                self.doorB.performLogic()
                 #self.lock.release()
-                self.previousTime = ms
-                timeInDoorLogic = ( datetime.now() - chronoDoorLogic ).total_seconds()
-                #logging.info(f"time in door logic: {timeInDoorLogic} s" )
+                # security logic for doors                        
+                ms = time.time()*1000.0
+                if ms-self.previousTime > 250: #1000
+                    chronoDoorLogic = datetime.now()
+                    #logging.info("monitor : Trying to acquire")
+                    #self.lock.acquire()
+                    self.doorA.performLogic() 
+                    self.doorB.performLogic()
+                    #self.lock.release()
+                    self.previousTime = ms
+                    timeInDoorLogic = ( datetime.now() - chronoDoorLogic ).total_seconds()
+                    #logging.info(f"time in door logic: {timeInDoorLogic} s" )
+        except BaseException:
+            # BaseException attrape aussi SystemExit (quit() dans MotorManager), sinon silencieux.
+            logging.critical(f"[gate_thread] {self.name} : monitor2() arrêté par une exception\n{traceback.format_exc()}")
+            raise
+        finally:
+            if not self.stopped:
+                logging.critical(f"[gate_thread] {self.name} : monitor2() s'est arrêté alors que la gate tourne")
     
-        
     def getPosition(self):
         print("Door A", self.doorA.motor.get_position() )
         print("Door B", self.doorB.motor.get_position() )
     
+    # Commandes manuelles sur les deux portes, indépendantes du scénario en cours.
     def open(self):
         if self.stopped:
             logging.info("open error: The gate is in stopped state.")
@@ -970,6 +1164,13 @@ class Gate(object):
                 return True
         return False 
     
+    # Lance un scénario : remplace la liste d'instructions et repart de la première.
+    #   order         le scénario à exécuter (GateOrder)
+    #   noOrderAtEnd  si True, s'arrête après un passage au lieu de reboucler
+    #                 (pris en compte par ALLOW_SINGLE_* et ONLY_ONE_ANIMAL_*)
+    #   options       ["no rfid check on return"] : pas de contrôle RFID au retour
+    #                 (pris en compte par ONLY_ONE_ANIMAL_*)
+    # Les lignes de contrôle RFID ne sont ajoutées que si rfidControlEnabled est vrai à cet instant.
     def setOrder (self, order, noOrderAtEnd=False, options=None ):
         
         if options == None:
@@ -994,6 +1195,8 @@ class Gate(object):
         if self.order == GateOrder.NO_ORDER:            
             self.logicList= []
             
+        # Habituation : portes ouvertes 5 s, fermées 5 s, et ainsi de suite
+        # (passToNextLogic repart au début en fin de liste).
         if self.order == GateOrder.OPEN_CLOSE_HABITUATION:            
             self.logicList= []
             self.logicList.append( "OPEN DOOR_A" )
@@ -1003,6 +1206,7 @@ class Gate(object):
             self.logicList.append( "CLOSE DOOR_B" )
             self.logicList.append( "WAIT 5s" )
         
+        # Test de l'antenne : lit les RFID en boucle, sans bouger les portes.
         if self.order == GateOrder.TEST_RFID_GATE_MODE:
             self.logicList = []
             self.logicList.append( "START: LOG TEST_RFID_GATE_MODE STARTED" )
@@ -1014,6 +1218,13 @@ class Gate(object):
             self.logicList.append( "GOTO START" )
             
             
+        # Passage d'un seul animal de A vers B, en boucle. Scénario de base, dont les autres
+        # sont des variantes :
+        #   START      B fermée, A ouverte : on attend qu'un animal entre dans le couloir (poids).
+        #   ensuite    on ferme A et on confirme qu'il est seul. Sinon, retour à START et A se rouvre.
+        #   RFID       on contrôle son identité. En cas de refus, EMPTYA le renvoie côté A.
+        #   REOPEN_B   on ouvre B et EXITLOOP boucle jusqu'à ce que le couloir soit vide.
+        #   fin        on ferme B, on revérifie le vide (sinon B se rouvre), on tare, on recommence.
         if self.order == GateOrder.ALLOW_SINGLE_A_TO_B:            
             self.logicList = []
             self.logicList.append( "START: CLOSE DOOR_B" )
@@ -1041,11 +1252,13 @@ class Gate(object):
                 self.logicList.append( "GOTO START" )
                 
             #subs:
+            # Sous-programme atteint seulement par ERRORGOTO : le GOTO START au-dessus évite d'y tomber.
             self.logicList.append( "EMPTYA:OPEN DOOR_A" )
             self.logicList.append( "CHECK_NO_ANIMAL ERRORGOTO EMPTYA" )
             self.logicList.append( "GOTO REOPEN_A" )
             
         
+        # Même scénario que ALLOW_SINGLE_A_TO_B, en inversant A et B.
         if self.order == GateOrder.ALLOW_SINGLE_B_TO_A:
             
             self.logicList = []
@@ -1079,6 +1292,11 @@ class Gate(object):
             self.logicList.append( "CHECK_NO_ANIMAL ERRORGOTO EMPTYB" )
             self.logicList.append( "GOTO REOPEN_B" )
             
+        # Un seul animal à la fois dans la zone B. Scénario en deux temps :
+        #   Aller (START à GOTO NEXT)  comme ALLOW_SINGLE_A_TO_B, mais B reste ouverte après le passage.
+        #   Retour (NEXT à la fin)     A fermée, on attend un animal venant de B, on le contrôle,
+        #                              il ressort par A, puis retour à START pour accepter le suivant.
+        # Tant que l'animal est en B, la porte A reste fermée : aucun autre ne peut entrer.
         if self.order == GateOrder.ONLY_ONE_ANIMAL_IN_B:
             # the system waits for an animal coming from A.
             # then once the animal leave the gate in B, the gate waits for the animal to come back in A.
@@ -1108,12 +1326,14 @@ class Gate(object):
                 self.logicList.append( "WAIT DOOR_B" )
             '''
             
+            # Seconde vérification que le couloir est vide. B reste ouverte, elle servira au retour.
             self.logicList.append( "CHECKOUTB:CHECK_NO_ANIMAL ERRORGOTO CHECKOUTB" ) # was: CHECK_NO_ANIMAL ERRORGOTO REOPEN_B 
             #self.logicList.append( "TARE BALANCE" )
             self.logicList.append( "LOG ANIMAL IS IN SIDE B" )
             self.logicList.append( "GOTO NEXT" )
             
             #subs:            
+            # Refus RFID à l'aller : l'animal ressort côté A, puis on attend à nouveau à REOPEN_A.
             self.logicList.append( "EMPTYA:OPEN DOOR_A" )
             self.logicList.append( "CHECK_NO_ANIMAL ERRORGOTO EMPTYA" )
             self.logicList.append( "GOTO REOPEN_A" )
@@ -1130,6 +1350,7 @@ class Gate(object):
             self.logicList.append( "CHECK_ONE_ANIMAL ERRORGOTO NEXT" ) # with weight
             
             
+            # Avec l'option "no rfid check on return", l'identité n'est pas contrôlée au retour.
             if self.checkSetOrderOptions( options, "no rfid check on return"):
                 pass
             else:
@@ -1156,10 +1377,13 @@ class Gate(object):
                 self.logicList.append( "GOTO START" )
             
             #subs:
+            # Refus RFID au retour : l'animal repart côté B. GOTO REOPEN_B repasse par la fin de la
+            # phase aller, qui écrit "ANIMAL IS IN SIDE B" puis revient à NEXT.
             self.logicList.append( "EMPTYB:OPEN DOOR_B" )
             self.logicList.append( "CHECK_NO_ANIMAL ERRORGOTO EMPTYB" )
             self.logicList.append( "GOTO REOPEN_B" )
             
+        # Même scénario que ONLY_ONE_ANIMAL_IN_B, en inversant A et B.
         if self.order == GateOrder.ONLY_ONE_ANIMAL_IN_A:
             # the system waits for an animal coming from B.
             # then once the animal leave the gate in A, the gate waits for the animal to come back in B.
@@ -1238,6 +1462,7 @@ class Gate(object):
             self.logicList.append( "GOTO REOPEN_A" )
 
 
+        # Comme ALLOW_SINGLE_A_TO_B, sans contrôle d'animal unique ni RFID : un groupe peut passer.
         if self.order == GateOrder.ALLOW_MULTIPLE_A_TO_B:            
             self.logicList = []
             self.logicList.append( "START: CLOSE DOOR_B" )
@@ -1257,6 +1482,7 @@ class Gate(object):
             self.logicList.append( "LOG ALLOW_MULTIPLE_A_TO_B DONE" )
             self.logicList.append( "GOTO START" )
             
+        # Même scénario que ALLOW_MULTIPLE_A_TO_B, en inversant A et B.
         if self.order == GateOrder.ALLOW_MULTIPLE_B_TO_A:            
             self.logicList = []
             self.logicList.append( "START: CLOSE DOOR_A" )
@@ -1276,6 +1502,7 @@ class Gate(object):
             self.logicList.append( "LOG ALLOW_MULTIPLE_B_TO_A DONE" )
             self.logicList.append( "GOTO START" )
         
+        # Vide le couloir par la porte A, la referme, tare la balance, puis s'arrête.
         if self.order == GateOrder.EMPTY_IN_A:
             
             self.logicList = []
@@ -1289,6 +1516,7 @@ class Gate(object):
             self.logicList.append( "LOG EMPTY IN A DONE" )
             self.logicList.append( "SETORDER NO_ORDER" )
                             
+        # Vide le couloir par la porte B, la referme, tare la balance, puis s'arrête.
         if self.order == GateOrder.EMPTY_IN_B:
             
             self.logicList = []
@@ -1302,13 +1530,17 @@ class Gate(object):
             self.logicList.append( "LOG EMPTY IN B DONE" )
             self.logicList.append( "SETORDER NO_ORDER" )
                             
+        # Contrôle les labels, libère le verrou et annonce le nouveau scénario aux listeners.
         self.checkLogic()
         self.lock.release()
         self.fireEvent( DeviceEvent( "gate" , self, "setOrder" , order ) )
     
+    # À False, les CHECK_ANIMAL_ID déjà en place acceptent tout animal. À True, il faut rappeler
+    # setOrder() pour que le scénario contienne les contrôles.
     def setRFIDControlEnabled(self, b ):
         self.rfidControlEnabled = b
     
+    # Appelle chaque listener dans le thread de l'appelant : un listener lent ralentit la gate.
     def fireEvent(self, deviceEvent ):        
         for listener in self.deviceListenerList:
             listener( deviceEvent )
@@ -1319,6 +1551,8 @@ class Gate(object):
     def removeDeviceListener(self , listener ):
         self.deviceListenerList.remove( listener )
     
+    # Arrêt propre : stoppe les boucles, puis ferme antenne, Arduino et moteurs. Chaque étape est
+    # protégée, pour que l'échec de l'une n'empêche pas les suivantes.
     def shutdown(self):        
         # shutsDown the gate
         

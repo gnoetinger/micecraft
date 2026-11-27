@@ -1235,7 +1235,6 @@ class VisualDiscriminationExperiment:
         logging.info(
             f"[all_rooms] {' '.join([room.name for room in Room.ALL])} "
         )
-
     # ================ EXPERIMENT MANAGEMENT ================
 
     def init_experiment(self):
