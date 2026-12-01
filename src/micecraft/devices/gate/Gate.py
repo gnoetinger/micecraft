@@ -62,7 +62,7 @@ import numpy as np
 import inspect
 from datetime import datetime
 import logging
-
+import pyinstrument
 from inspect import getframeinfo, stack
 
 
@@ -596,28 +596,7 @@ class Gate(object):
     # Quand un animal est accepté, prévient les Live Mouse Tracker de chaque côté : l'animal
     # entre dans la zone d'arrivée et sort de l'autre. Sans setLMTSideA/B, ne fait rien.
     def listener(self , event ):
-        
-        '''
-        if "Animal allowed to cross" in event.description:
-            
-            print ( "LISTENER reading: " + str ( event ) )
-            rfid = event.data
-            if self.getOrder() == GateOrder.ALLOW_SINGLE_A_TO_B:
-                
-                if self.LMTSideA != None:
-                    self.LMT_sendRFIDInfoForArea( self.LMTSideA.ip , rfid , False ) # The animal is leaving the setup on A side
 
-                if self.LMTSideB != None:
-                    self.LMT_sendRFIDInfoForArea( self.LMTSideB.ip , rfid , True ) # The animal is coming in the setup on B side
-
-            if self.getOrder() == GateOrder.ALLOW_SINGLE_B_TO_A:
-                
-                if self.LMTSideA != None:
-                    self.LMT_sendRFIDInfoForArea( self.LMTSideA.ip, rfid , True ) # The animal is coming in the setup on A side
-
-                if self.LMTSideB != None:
-                    self.LMT_sendRFIDInfoForArea( self.LMTSideB.ip, rfid , False ) # The animal is leaving the setup on B side
-        '''
         if "Animal allowed to cross" in event.description:
             rfid = event.data
             #2023-12-14 19:03:16.431: [RFID CHECK][collab gate A] Animal allowed to cross: 001043763393 TO SIDE B
@@ -637,10 +616,6 @@ class Gate(object):
                 if self.LMTSideB != None:
                     self.LMT_sendRFIDInfoForArea( self.LMTSideB.ip , rfid , True ) # The animal is coming in the setup on B side
 
-            
-            
-        
-                
     def setLMTSideA(self , lmtSideA ):
         self.LMTSideA = lmtSideA
     
@@ -648,7 +623,6 @@ class Gate(object):
         self.LMTSideB = lmtSideB
              
     def alarmListener(self , event ):
-        
         logging.info( event )        
                     
     # Si True, isWeightOfOneMouse() n'applique plus de limite haute de poids.
@@ -775,7 +749,6 @@ class Gate(object):
         self.forcedRFIDDetection = None
         
     def getCurrentWeight(self):        
-                
         #self.lock.acquire()
         return self.currentWeight
         #self.lock.release()
@@ -1069,6 +1042,7 @@ class Gate(object):
             self.logicCursor = value
         
     # Boucle du scénario : un cycle toutes les 100 ms environ, jusqu'à shutdown().
+    pyinstrument.profile()#to monitor the memory use
     def monitor(self):
         lastBeat = 0
         try:
@@ -1101,6 +1075,7 @@ class Gate(object):
     
     # Boucle de sécurité des portes (blocage, LIDAR, re-fermeture), au plus toutes les 250 ms.
     # Elle tourne à part, si bien qu'un accès lent aux moteurs ne retarde pas le scénario.
+    @pyinstrument.profile() #to monitor the memory use
     def monitor2(self):
         lastBeat = 0
         try:

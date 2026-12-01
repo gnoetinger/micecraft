@@ -46,12 +46,11 @@ def define_experiment_parameters():
     # ----------------
     Room.ALL = []
 
-    wp_alpha = WaterPump(comPort="COM0")
-    ts_alpha = TouchScreen2(comPort="COM0")
-    gate_alpha = Gate(
-        COM_Servo="COM0",
-        COM_Arduino="COM0",
-        COM_RFID="COM0",
+    wp_alpha = WaterPump(comPort="COM10")
+    ts_alpha = TouchScreen2(comPort="COM8")
+    gate_alpha = Gate( COM_Servo="COM12", 
+        COM_Arduino="COM13",
+        COM_RFID="COM11",
         weightFactor=0.6,
         mouseAverageWeight=25,
     )

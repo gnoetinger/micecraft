@@ -29,6 +29,6 @@ add those lines:
 
 [Desktop Entry]
 Type=Application
-Exec=bash -c "/usr/bin/python3 /home/fab/Desktop/touchscreen/touchscreen.py >/home/fab/Desktop/touchscreen.log.txt"
+Exec=bash -c "/bin/python3 /home/fab/Desktop/touchscreen/touchscreen2.py >/home/fab/Desktop/touchscreen.log.txt"
 
 '''

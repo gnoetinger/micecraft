@@ -74,7 +74,7 @@ class WVisualExperimentGateInGUI(QWidget):
         gate = WGate( 1 , 0 , self )
         
         # set your gate here
-        g = Gate( COM_Servo="COM5", COM_Arduino="COM6", COM_RFID="COM7" )
+        g = Gate( COM_Servo="COM12", COM_Arduino="COM13", COM_RFID="COM11" )
         g.doorA.setLimits( 110, 290)
         g.doorB.setLimits( 110, 290)
         gate.bindToGate( g )
