@@ -1,0 +1,912 @@
+son
+COM Manager: COM10: Critical error: serial disconnected: can't write b'lightOff\r\n'
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+COM Manager: COM10: read > reconnect started
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 239.8 event: pump_out
+COM Manager: COM10: connected
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 245.8 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 247.8 event: pump_out
+COM Manager: COM10: disconnect in **in waiting** !
+could not open port 'COM10': FileNotFoundError(2, 'Le fichier spécifié est introuvable.', None, 2)
+COM Manager: COM10: could not open port 'COM10': FileNotFoundError(2, 'Le fichier spécifié est introuvable.', None, 2)
+COM Manager: COM10: Trying to reconnect... nb reconnect attempts: 1
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 250.4 event: touch image: left_image_PLANE id: 3 side: left value: 0.47 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_PLANE image_id: 3 image_x: 480 image_y: 540 touch_x_px: 443 touch_y_px: 544 touch_x_ratio: 0.231 touch_y_ratio: 0.504 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: FAIL 
+COM Manager: COM10: Critical error: serial disconnected: can't write b'lightOff\r\n'
+COM Manager: COM10: disconnect in **in waiting** !
+could not open port 'COM10': FileNotFoundError(2, 'Le fichier spécifié est introuvable.', None, 2)
+COM Manager: COM10: could not open port 'COM10': FileNotFoundError(2, 'Le fichier spécifié est introuvable.', None, 2)
+COM Manager: COM10: Trying to reconnect... nb reconnect attempts: 2
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+COM Manager: COM10: Critical error: serial disconnected: can't write b'flush,255,1000\r\n'
+flush,255,1000
+[reward_flushing] room: rA flush_duration_(ms): 1000
+[room_state] room: rA state: FAIL
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 251.5 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+COM Manager: COM10: read > reconnect started
+could not open port 'COM10': FileNotFoundError(2, 'Le fichier spécifié est introuvable.', None, 2)
+COM Manager: COM10: could not open port 'COM10': FileNotFoundError(2, 'Le fichier spécifié est introuvable.', None, 2)
+COM Manager: COM10: Trying to reconnect... nb reconnect attempts: 3
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 252.5 event: feedback result: nothing image_id: 3 value: 0.45
+COM Manager: COM10: read > reconnect started
+COM Manager: COM10: connected
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 252.9 event: pump_out
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 269.0 event: touch image: left_image_FLOWER id: 4 side: left value: 0.59 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 480 touch_y_px: 543 touch_x_ratio: 0.25 touch_y_ratio: 0.503 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 269.0 event: feedback result: reward image_id: 4 value: 0.61
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 269.0 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 270.1 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 274.8 event: touch image: left_image_PLANE id: 3 side: left value: 0.45 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_PLANE image_id: 3 image_x: 480 image_y: 540 touch_x_px: 468 touch_y_px: 537 touch_x_ratio: 0.244 touch_y_ratio: 0.498 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: FAIL 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+flush,255,1000
+[reward_flushing] room: rA flush_duration_(ms): 1000
+[room_state] room: rA state: FAIL
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 276.2 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 276.9 event: feedback result: nothing image_id: 3 value: 0.43
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 279.0 event: pump_out
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 294.6 event: touch image: left_image_FLOWER id: 4 side: left value: 0.61 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 498 touch_y_px: 553 touch_x_ratio: 0.259 touch_y_ratio: 0.512 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 294.6 event: feedback result: reward image_id: 4 value: 0.63
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 294.6 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 296.3 event: pump_out
+[gate_beat] rA-Gate monitor vivant, logique: WAIT SINGLE_ANIMAL
+[gate_beat] rA-Gate monitor2 vivant, logique: WAIT SINGLE_ANIMAL
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 302.4 event: touch image: left_image_FLOWER id: 4 side: left value: 0.63 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 460 touch_y_px: 548 touch_x_ratio: 0.24 touch_y_ratio: 0.508 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 302.4 event: feedback result: reward image_id: 4 value: 0.65
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 307.7 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 310.7 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 313.4 event: touch image: left_image_FLOWER id: 4 side: left value: 0.65 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 497 touch_y_px: 543 touch_x_ratio: 0.259 touch_y_ratio: 0.503 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 313.4 event: feedback result: reward image_id: 4 value: 0.67
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 320.4 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 321.7 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 321.7 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 323.1 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 330.7 event: touch image: right_image_FLOWER id: 4 side: right value: 0.67 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: right_image_FLOWER image_id: 4 image_x: 1440 image_y: 540 touch_x_px: 1403 touch_y_px: 522 touch_x_ratio: 0.731 touch_y_ratio: 0.484 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: right result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 330.7 event: feedback result: reward image_id: 4 value: 0.68
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 330.7 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 332.1 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 334.9 event: touch image: left_image_PLANE id: 3 side: left value: 0.43 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_PLANE image_id: 3 image_x: 480 image_y: 540 touch_x_px: 466 touch_y_px: 543 touch_x_ratio: 0.243 touch_y_ratio: 0.503 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: FAIL 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+flush,255,1000
+[reward_flushing] room: rA flush_duration_(ms): 1000
+[room_state] room: rA state: FAIL
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 334.9 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 336.9 event: feedback result: nothing image_id: 3 value: 0.41
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 337.1 event: pump_out
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 350.9 event: touch image: right_image_FLOWER id: 4 side: right value: 0.68 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: right_image_FLOWER image_id: 4 image_x: 1440 image_y: 540 touch_x_px: 1452 touch_y_px: 560 touch_x_ratio: 0.756 touch_y_ratio: 0.519 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: right result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 350.9 event: feedback result: reward image_id: 4 value: 0.70
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 350.9 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 353.9 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 353.9 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 355.7 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 365.9 event: touch image: right_image_FLOWER id: 4 side: right value: 0.70 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: right_image_FLOWER image_id: 4 image_x: 1440 image_y: 540 touch_x_px: 1357 touch_y_px: 528 touch_x_ratio: 0.707 touch_y_ratio: 0.49 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: right result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 365.9 event: feedback result: reward image_id: 4 value: 0.72
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 365.9 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 367.8 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 376.7 event: touch_missed images_displayed: 2
+[useless_touch] room: rA rfid: 999000000003 touch_x_px: 1141 touch_y_px: 992 touch_x_ratio: 0.595 touch_y_ratio: 0.919 
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 376.7 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 379.6 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 382.3 event: touch image: left_image_FLOWER id: 4 side: left value: 0.72 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 484 touch_y_px: 512 touch_x_ratio: 0.253 touch_y_ratio: 0.475 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 382.3 event: feedback result: reward image_id: 4 value: 0.73
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 384.9 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 386.5 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 388.0 event: touch image: right_image_FLOWER id: 4 side: right value: 0.73 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: right_image_FLOWER image_id: 4 image_x: 1440 image_y: 540 touch_x_px: 1471 touch_y_px: 535 touch_x_ratio: 0.766 touch_y_ratio: 0.496 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: right result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 388.0 event: feedback result: reward image_id: 4 value: 0.74
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 388.0 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 390.1 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 390.1 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 392.3 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 395.2 event: touch image: left_image_FLOWER id: 4 side: left value: 0.74 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 566 touch_y_px: 571 touch_x_ratio: 0.295 touch_y_ratio: 0.53 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 395.2 event: feedback result: reward image_id: 4 value: 0.76
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 398.1 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 400.5 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 403.0 event: touch image: right_image_FLOWER id: 4 side: right value: 0.76 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: right_image_FLOWER image_id: 4 image_x: 1440 image_y: 540 touch_x_px: 1457 touch_y_px: 543 touch_x_ratio: 0.759 touch_y_ratio: 0.503 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: right result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 403.0 event: feedback result: reward image_id: 4 value: 0.77
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 403.0 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 404.5 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 406.5 event: touch_missed images_displayed: 2
+[useless_touch] room: rA rfid: 999000000003 touch_x_px: 479 touch_y_px: 976 touch_x_ratio: 0.25 touch_y_ratio: 0.904 
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 408.4 event: touch image: left_image_FLOWER id: 4 side: left value: 0.77 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 480 touch_y_px: 536 touch_x_ratio: 0.251 touch_y_ratio: 0.496 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 408.4 event: feedback result: reward image_id: 4 value: 0.78
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 408.4 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 411.0 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 412.5 event: touch image: left_image_PLANE id: 3 side: left value: 0.41 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_PLANE image_id: 3 image_x: 480 image_y: 540 touch_x_px: 501 touch_y_px: 541 touch_x_ratio: 0.261 touch_y_ratio: 0.501 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: FAIL 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+flush,255,1000
+[reward_flushing] room: rA flush_duration_(ms): 1000
+[room_state] room: rA state: FAIL
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 414.1 event: pump_in drop: False light: False
+[reward_search] room: rA rfid: 999000000003
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 414.6 event: feedback result: nothing image_id: 3 value: 0.39
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 415.5 event: pump_out
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: FLOWER right: PLANE id_left: 4 id_right: 3 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_FLOWER 4 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_PLANE 3 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 424.4 event: touch image: left_image_FLOWER id: 4 side: left value: 0.78 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: left_image_FLOWER image_id: 4 image_x: 480 image_y: 540 touch_x_px: 479 touch_y_px: 505 touch_x_ratio: 0.25 touch_y_ratio: 0.468 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: left result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 424.4 event: feedback result: reward image_id: 4 value: 0.79
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 424.4 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 425.5 event: pump_out
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 427.2 event: touch image: right_image_FLOWER id: 4 side: right value: 0.79 screen_enabled: True
+[useful_touch] room: rA rfid: 999000000003 image_name: right_image_FLOWER image_id: 4 image_x: 1440 image_y: 540 touch_x_px: 1474 touch_y_px: 571 touch_x_ratio: 0.768 touch_y_ratio: 0.529 
+[trial_result] room: rA rfid: 999000000003 attribution: FLOWER phase: 01-FLOWER_PLANE solution: FLOWER chosen_side: right result: SUCCESS 
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: SUCCESS
+pump,255,17
+lightOn,30
+[reward_delivery] room: rA reward_size: 1
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 427.2 event: feedback result: reward image_id: 4 value: 0.80
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 427.2 event: pump_in drop: True light: True
+[reward_search] room: rA rfid: 999000000003
+[reward_picked] room: rA rfid: 999000000003
+[animal_saving] rfid: 999000000002 phase: 01-FLOWER_PLANE ts_image: PLANE 
+[animal_saving] rfid: 999000000004 phase: 02-REVERSAL ts_image: FLOWER 
+[animal_saving] rfid: 999000000001 phase: 02-REVERSAL ts_image: PLANE 
+[animal_saving] rfid: 999000000003 phase: 01-FLOWER_PLANE ts_image: FLOWER 
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+ParameterSaver save C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination/MonkeyTest_ParameterSaver.json
+lightOff
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[room_state] room: rA state: TRIAL
+[touchscreen_random_display] room: rA image: FLOWER opposite: PLANE 
+[TouchScreen][COM8][rA-TS] touchscreen clear
+[touchscreen_display] room: rA left: PLANE right: FLOWER id_left: 3 id_right: 4 
+[TouchScreen][COM8][rA-TS] setXYImage left_image_PLANE 3 0.25 0.5 0.0 1.0 ratio
+[TouchScreen][COM8][rA-TS] setXYImage right_image_FLOWER 4 0.75 0.5 0.0 1.0 ratio
+[monkey] rfid: 999000000003 zone: TEST room: rA t_(s): 430.1 event: pump_out
+rA-Gate Disable forced weight
+[monkey_report] rfid: 999000000001 profile: learner zone: HOUSE sessions: 1 rfid_reads: 1 image_touches: 1 missed_touches: 0 perceived_success: 0 perceived_fail: 1 pump_visits: 0 drops_found: 0 crossings_aborted: 0 recorded_trials: 145 recorded_success: 133 recorded_rewards: 130 phase: 02-REVERSAL diff_success: 133 diff_rewards: 130 values: {3: 0.4}
+[monkey_report] rfid: 999000000002 profile: random zone: HOUSE sessions: 0 rfid_reads: 0 image_touches: 0 missed_touches: 0 perceived_success: 0 perceived_fail: 0 pump_visits: 0 drops_found: 0 crossings_aborted: 1 recorded_trials: 56 recorded_success: 30 recorded_rewards: 30 phase: 01-FLOWER_PLANE diff_success: 30 diff_rewards: 30 values: {}
+[monkey_report] rfid: 999000000003 profile: biased_left zone: TEST sessions: 1 rfid_reads: 1 image_touches: 23 missed_touches: 2 perceived_success: 18 perceived_fail: 5 pump_visits: 30 drops_found: 18 crossings_aborted: 0 recorded_trials: 121 recorded_success: 101 recorded_rewards: 99 phase: 01-FLOWER_PLANE diff_success: 83 diff_rewards: 81 values: {3: 0.39, 4: 0.8}
+[monkey_report] rfid: 999000000004 profile: chaos zone: HOUSE sessions: 1 rfid_reads: 2 image_touches: 5 missed_touches: 4 perceived_success: 3 perceived_fail: 2 pump_visits: 10 drops_found: 2 crossings_aborted: 0 recorded_trials: 101 recorded_success: 95 recorded_rewards: 88 phase: 02-REVERSAL diff_success: 92 diff_rewards: 86 values: {3: 0.32, 4: 0.74}
+[monkey_report] violations: {}
+[monkey] event: stop
+Exiting...
+Stopping the gate
+COM Manager: COM11: Com port shutdown
+COM Manager: COM11: COM11 stopped
+
+pyinstrument ........................................
+.
+.  Function Gate.monitor2 at C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\devices\gate\Gate.py:1078
+.
+.  435.431 wrapper  pyinstrument\context_manager.py:52
+.  └─ 435.430 Gate.monitor2  micecraft\devices\gate\Gate.py:1078
+.     ├─ 338.030 sleep  <built-in>
+.     └─ 97.381 Door.performLogic  micecraft\devices\gate\Door.py:119
+.        ├─ 53.969 Ax12Motor.get_position  micecraft\devices\gate\dxl_control\Ax12Motor.py:234
+.        │  └─ 53.968 Ax12Motor.get_register2  micecraft\devices\gate\dxl_control\Ax12Motor.py:172
+.        │     └─ 53.891 Protocol1PacketHandler.read2ByteTxRx  dynamixel_sdk\protocol1_packet_handler.py:374
+.        │           [5 frames hidden]  dynamixel_sdk, serial
+.        └─ 41.525 Door.getClosePercentage  micecraft\devices\gate\Door.py:361
+.           └─ 41.215 Ax12Motor.get_position  micecraft\devices\gate\dxl_control\Ax12Motor.py:234
+.              └─ 41.215 Ax12Motor.get_register2  micecraft\devices\gate\dxl_control\Ax12Motor.py:172
+.                 └─ 41.139 Protocol1PacketHandler.read2ByteTxRx  dynamixel_sdk\protocol1_packet_handler.py:374
+.                       [5 frames hidden]  dynamixel_sdk, serial
+.  
+.....................................................
+
+Can't shutdown Arduino
+SET REGISTER 1 MOTOR AX12
+SET REGISTER 1 MOTOR AX12
+Gate shutdown done.
+COM Manager: COM8: Com port shutdown
+COM Manager: COM10: Com port shutdown
+--- remaining threads, waiting for finish...
+--- remaining threads, waiting for finish...
+MainThread
+COM10 COM Manager
+COM8 COM Manager
+COM8 COM Manager - ping
+COM13 COM Manager
+COM Manager: COM8: COM8 stopped
+COM Manager: COM10: COM10 stopped
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+--- remaining threads, waiting for finish...
+MainThread
+COM13 COM Manager
+Traceback (most recent call last):
+  File "C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination\interface.py", line 204, in shutdown
+    self.experiment.shutdown_experiment()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\examples\experiments\visualdiscrimination\experiment.py", line 1267, in shutdown_experiment
+    WaitForAllThreads()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\guill\Desktop\Pasteur\Code\micecraft\src\micecraft\soft\utils\WaitForAllThreads.py", line 18, in __init__
+    sleep(1)
+    ~~~~~^^^
+KeyboardInterrupt
+
+(.venv) PS C:\Users\guill\
